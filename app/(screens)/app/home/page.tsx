@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, CarTaxiFront, MapPin } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { DisruptionCard, isPlanned } from "@/components/disruption-card";
+import { DisruptionCard, isPlanned, mostRelevant } from "@/components/disruption-card";
 import { LangToggle } from "@/components/lang-toggle";
 import { NightScene } from "@/components/night-scene";
 import { RideCard } from "@/components/ride-card";
@@ -39,7 +39,7 @@ export default function HomeScreen() {
   const places = useFetch(() => api.places(), "places");
   const placeName = places.data?.find((p) => p.id === locationId)?.name ?? "…";
 
-  const nearest = disruptions.data?.find((d) => !isPlanned(d.announcedAt)) ?? disruptions.data?.[0] ?? null;
+  const nearest = mostRelevant(disruptions.data ?? []);
 
   const strand = (disruptionId: string | null) => {
     resetFlow();

@@ -160,7 +160,7 @@ describe("backends", () => {
         return o.onlyIfMatch === "stale" ? { modified: false } : { modified: true, etag: "def" };
       },
     };
-    const b = createBlobsBackend(store as never);
+    const b = createBlobsBackend(() => store as never);
     expect(await b.read("k")).toEqual({ json: "{}", version: "abc" });
     expect(await b.write("k", "x", null)).toBe("def");
     expect(await b.write("k", "x", "abc")).toBe("def");
@@ -168,6 +168,26 @@ describe("backends", () => {
     expect(calls).toContainEqual(["get", "k", { type: "text", consistency: "strong" }]);
     expect(calls).toContainEqual(["set", "k", { onlyIfNew: true }]);
     expect(calls).toContainEqual(["set", "k", { onlyIfMatch: "abc" }]);
+  });
+
+  it("netlify blobs: opens the store per operation, so a warm instance never keeps an expired token", async () => {
+    let token = 1;
+    let valid = 1;
+    const b = createBlobsBackend(() => {
+      const mine = token;
+      const check = () => {
+        if (mine !== valid) throw new Error("Failed to decode token: Token expired");
+      };
+      return {
+        getWithMetadata: async () => (check(), { data: "{}", etag: "abc", metadata: {} }),
+        set: async () => (check(), { modified: true, etag: "def" }),
+      } as never;
+    });
+    expect((await b.read("k"))?.json).toBe("{}");
+    // An hour later the old token is dead and the request came with a new one.
+    token = valid = 2;
+    expect((await b.read("k"))?.json).toBe("{}");
+    expect(await b.write("k", "x", "abc")).toBe("def");
   });
 
   it("auto: falls back to memory when Netlify Blobs isn't configured (local dev)", async () => {

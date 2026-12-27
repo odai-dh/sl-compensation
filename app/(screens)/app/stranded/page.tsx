@@ -3,7 +3,7 @@
 import { Briefcase, House, MapPin, Search, Ticket, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
-import { DisruptionCard } from "@/components/disruption-card";
+import { DisruptionCard, mostRelevant } from "@/components/disruption-card";
 import { useRequireUser } from "@/components/require-user";
 import { Screen } from "@/components/screen";
 import { ErrorState, ListSkeleton } from "@/components/state-views";
@@ -48,6 +48,13 @@ export default function StrandedScreen() {
       .filter((p): p is Place => !!p);
   }, [disruption, places.data]);
 
+  // "I'm stranded" can be tapped before Home knows the disruptions: pick the same one here once they load.
+  useEffect(() => {
+    if (draft.lineChosen || draft.disruptionId || !disruptions.data) return;
+    const found = mostRelevant(disruptions.data);
+    if (found) setDraft({ disruptionId: found.id, originPlaceId: null });
+  }, [draft.lineChosen, draft.disruptionId, disruptions.data, setDraft]);
+
   // Prefill the stop closest to the user.
   useEffect(() => {
     if (!stops.length) return;
@@ -67,7 +74,9 @@ export default function StrandedScreen() {
     { key: "work", icon: Briefcase, label: t("ticket.work"), place: user?.workPlace },
   ].filter((s) => s.place);
 
-  const ready = !!draft.originPlaceId && !!draft.destinationPlaceId && draft.originPlaceId !== draft.destinationPlaceId;
+  // Checking before the disruptions are in would answer "not covered" for a line that is down.
+  const lineKnown = draft.lineChosen || !!draft.disruptionId || !!disruptions.data;
+  const tripPicked = !!draft.originPlaceId && !!draft.destinationPlaceId && draft.originPlaceId !== draft.destinationPlaceId;
   const ticketLabel = TICKET_TYPES.find((tt) => tt.type === user?.ticket?.type)?.[lang];
 
   return (
@@ -78,13 +87,13 @@ export default function StrandedScreen() {
         <Button
           size="lg"
           className="w-full"
-          disabled={!ready}
+          disabled={!tripPicked || !lineKnown}
           onClick={() => {
             setEligibility(null);
             router.push("/app/stranded/check");
           }}
         >
-          {ready ? t("stranded.check") : t("stranded.pickDestination")}
+          {tripPicked ? t("stranded.check") : t("stranded.pickDestination")}
         </Button>
       }
     >
@@ -104,13 +113,13 @@ export default function StrandedScreen() {
                   key={d.id}
                   d={d}
                   selected={draft.disruptionId === d.id}
-                  onSelect={() => setDraft({ disruptionId: d.id, originPlaceId: null })}
+                  onSelect={() => setDraft({ disruptionId: d.id, lineChosen: true, originPlaceId: null })}
                 />
               ))}
               <button
                 type="button"
                 aria-pressed={draft.disruptionId === null}
-                onClick={() => setDraft({ disruptionId: null })}
+                onClick={() => setDraft({ disruptionId: null, lineChosen: true })}
                 className={cn(
                   "flex w-full items-center justify-between px-4 py-4 text-left text-[0.9375rem] font-semibold hover:bg-muted",
                   draft.disruptionId === null && "bg-primary-soft",
