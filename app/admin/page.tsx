@@ -47,8 +47,8 @@ export default function AdminPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-6 px-4 py-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-primary">Vidare</p>
-          <h1 className="text-2xl font-bold tracking-tight">Demo admin</h1>
+          <p className="text-sm font-medium text-accent">Vidare</p>
+          <h1 className="font-display text-xl font-extrabold leading-tight tracking-tight">Demo admin</h1>
           <p className="text-sm text-muted-foreground">Hidden route for running demos. Moves mock data; nothing here is real.</p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -127,7 +127,7 @@ function ScenarioTab({ state, busy, run }: { state: AdminData; busy: string | nu
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Zap className="size-4 text-primary" aria-hidden /> Trigger a disruption
+            <Zap className="size-4 text-accent" aria-hidden /> Trigger a disruption
           </CardTitle>
           <CardDescription>Appears in “Disruptions near you” immediately.</CardDescription>
         </CardHeader>
@@ -164,7 +164,7 @@ function ScenarioTab({ state, busy, run }: { state: AdminData; busy: string | nu
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <CarTaxiFront className="size-4 text-primary" aria-hidden /> Taxi partner
+            <CarTaxiFront className="size-4 text-accent" aria-hidden /> Taxi partner
           </CardTitle>
           <CardDescription>Turn off to show the “no taxis available” state.</CardDescription>
         </CardHeader>

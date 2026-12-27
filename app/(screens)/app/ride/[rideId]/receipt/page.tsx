@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CircleCheck, Send } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { NightScene } from "@/components/night-scene";
 import { ReceiptCard } from "@/components/receipt-card";
 import { useRequireUser } from "@/components/require-user";
 import { Screen } from "@/components/screen";
@@ -44,26 +44,25 @@ export default function ReceiptScreen() {
         <ListSkeleton rows={3} />
       ) : (
         <div className="flex flex-col gap-4">
-          <motion.div initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex flex-col items-center gap-2 py-2 text-center">
-            <CircleCheck className="size-14 text-success" aria-hidden />
-            <h2 className="text-2xl font-bold">{t("ride.arrived")}</h2>
-            <p className="text-sm text-muted-foreground">
+          <div className="-mx-4 -mt-2">
+            <NightScene phase="home" className="h-44" />
+          </div>
+          <div>
+            <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight">{t("ride.arrived")}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
               {r.trip.origin.name} → {r.trip.destination.name}
             </p>
-          </motion.div>
+          </div>
 
           {r.claimId && (
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.25 }}
-              className="flex gap-3 rounded-lg bg-primary-soft p-4 text-primary-soft-foreground"
+              className="rounded-lg bg-primary-soft p-4 text-primary-soft-foreground"
             >
-              <Send className="mt-0.5 size-5 shrink-0" aria-hidden />
-              <div>
-                <p className="font-semibold">{t("receipt.claimFiled")}</p>
-                <p className="text-sm">{t("receipt.claimFiledBody", { ref: claim.data?.slReference ?? "…" })}</p>
-              </div>
+              <p className="font-semibold">{t("receipt.claimFiled")}</p>
+              <p className="mt-0.5 text-sm">{t("receipt.claimFiledBody", { ref: claim.data?.slReference ?? "…" })}</p>
             </motion.div>
           )}
 

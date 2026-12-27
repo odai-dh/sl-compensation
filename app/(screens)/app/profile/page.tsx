@@ -19,7 +19,7 @@ import { useLang, useT } from "@/lib/i18n";
 function Row({ href, icon: Icon, label, value, badge }: { href: string; icon: typeof Ticket; label: string; value: string; badge?: React.ReactNode }) {
   return (
     <Link href={href} className="flex min-h-14 items-center gap-3 px-4 py-3 hover:bg-muted">
-      <Icon className="size-5 text-primary" aria-hidden />
+      <Icon className="size-5 text-accent" aria-hidden />
       <div className="min-w-0 flex-1">
         <p className="text-xs text-muted-foreground">{label}</p>
         <p className="truncate text-sm font-medium">{value}</p>
@@ -44,7 +44,7 @@ export default function ProfileScreen() {
     <>
       <div className="flex flex-1 flex-col gap-5 px-4 pb-6 pt-4">
         <header className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight">{t("profile.title")}</h1>
+          <h1 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("profile.title")}</h1>
           <LangToggle />
         </header>
         {error ? (
@@ -54,7 +54,7 @@ export default function ProfileScreen() {
         ) : (
           <>
             <div className="flex items-center gap-4 rounded-lg border bg-card p-4">
-              <div className="flex size-14 items-center justify-center rounded-full bg-primary-soft text-xl font-bold text-primary">
+              <div className="flex size-14 items-center justify-center rounded-full bg-primary-soft font-display text-lg font-extrabold leading-tight tracking-tight text-accent">
                 {user.name
                   .split(" ")
                   .map((p) => p[0])

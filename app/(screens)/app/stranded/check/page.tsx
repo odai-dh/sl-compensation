@@ -1,14 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CircleCheck, CircleSlash, ExternalLink, Info, Phone, ReceiptText, Route } from "lucide-react";
+import { ExternalLink, Phone, Route } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { DelayGauge } from "@/components/delay-gauge";
 import { useRequireUser } from "@/components/require-user";
 import { Screen } from "@/components/screen";
 import { ErrorState } from "@/components/state-views";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { api, ApiError } from "@/lib/client/api";
 import { useApp } from "@/lib/client/store";
@@ -71,8 +71,8 @@ export default function CheckScreen() {
   if (!eligibility) {
     return (
       <Screen title={t("check.title")} back="/app/stranded">
-        <div className="flex flex-col items-center gap-4 py-10" aria-busy="true" aria-live="polite">
-          <Skeleton className="size-20 rounded-full" />
+        <div className="flex flex-col gap-4 py-4" aria-busy="true" aria-live="polite">
+          <Skeleton className="h-24 w-full" />
           <p className="text-sm text-muted-foreground">{t("check.checking")}</p>
           <Skeleton className="h-6 w-3/4" />
           <Skeleton className="h-24 w-full" />
@@ -88,15 +88,13 @@ export default function CheckScreen() {
   const verdict =
     result.route === "taxi"
       ? {
-          icon: CircleCheck,
-          tone: "text-success bg-success-soft",
+          tone: "text-foreground dark:text-accent",
           heading: t("check.covered"),
           sentence: t("check.coveredSentence", { disruption: title, delay: result.expectedDelayMinutes }),
         }
       : result.route === "ticketRefund"
         ? {
-            icon: ReceiptText,
-            tone: "text-warning bg-warning-soft",
+            tone: "text-foreground",
             heading: t("check.refund"),
             sentence: t("check.refundSentence", {
               disruption: title,
@@ -105,8 +103,7 @@ export default function CheckScreen() {
             }),
           }
         : {
-            icon: CircleSlash,
-            tone: "text-danger bg-danger-soft",
+            tone: "text-foreground",
             heading: t("check.notCovered"),
             sentence: reasons[0] ? t(reasons[0]) : "",
           };
@@ -137,28 +134,17 @@ export default function CheckScreen() {
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-col items-center gap-4 pt-4 text-center"
+          className="flex flex-col gap-4 pt-3"
         >
-          <motion.div
-            initial={{ scale: 0.5 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 280, damping: 16 }}
-            className={`flex size-20 items-center justify-center rounded-full ${verdict.tone}`}
-          >
-            <verdict.icon className="size-10" aria-hidden />
-          </motion.div>
-          <h2 className="text-2xl font-bold tracking-tight">{verdict.heading}</h2>
-          <p className="text-lg" aria-live="polite">
+          {result.expectedDelayMinutes > 0 && <DelayGauge minutes={result.expectedDelayMinutes} />}
+          <h2 className={`font-display text-3xl font-extrabold leading-[1.1] tracking-tight ${verdict.tone}`}>{verdict.heading}</h2>
+          <p className="text-lg leading-relaxed" aria-live="polite">
             {verdict.sentence}
           </p>
         </motion.div>
 
-        <Card>
-          <CardContent className="flex flex-col gap-3 pt-4">
-            <h3 className="flex items-center gap-2 text-sm font-semibold">
-              <Info className="size-4 text-primary" aria-hidden />
-              {t("check.rules")}
-            </h3>
+        <section className="flex flex-col gap-3 border-t pt-5">
+          <h3 className="font-semibold">{t("check.rules")}</h3>
             <ul className="flex flex-col gap-2 text-sm">
               {(result.route === "none" ? reasons.slice(1) : reasons).map((r) => (
                 <li key={r} className="flex gap-2">
@@ -179,8 +165,7 @@ export default function CheckScreen() {
                 </li>
               )}
             </ul>
-          </CardContent>
-        </Card>
+        </section>
 
         {result.route !== "taxi" && (
           <section className="flex flex-col gap-2">

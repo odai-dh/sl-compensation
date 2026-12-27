@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CircleCheck, LoaderCircle, Ticket } from "lucide-react";
+import { CircleCheck, LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { OnboardingProgress } from "@/components/onboarding-progress";
@@ -73,7 +73,7 @@ function TicketForm({ user, userId, editing }: { user: UserView; userId: string;
         <motion.div initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}>
           <CircleCheck className="size-20 text-success" aria-hidden />
         </motion.div>
-        <h2 className="text-2xl font-bold">{t("ticket.ready")}</h2>
+        <h2 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("ticket.ready")}</h2>
         <p className="text-muted-foreground">{t("ticket.readyBody")}</p>
       </div>
     );
@@ -84,8 +84,7 @@ function TicketForm({ user, userId, editing }: { user: UserView; userId: string;
       {!editing && <OnboardingProgress step={4} />}
       <form onSubmit={submit} className="flex flex-col gap-5">
         <div className="flex flex-col gap-3">
-          <Ticket className="size-10 text-primary" aria-hidden />
-          <h2 className="text-2xl font-bold tracking-tight">{t("ticket.title")}</h2>
+          <h2 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("ticket.title")}</h2>
           <p className="text-muted-foreground">{t("ticket.subtitle")}</p>
         </div>
         <div className="flex flex-col gap-2">
@@ -102,8 +101,8 @@ function TicketForm({ user, userId, editing }: { user: UserView; userId: string;
           <legend className="mb-2 text-sm font-medium">{t("ticket.category")}</legend>
           <div className="grid grid-cols-1 gap-2">
             {(["adult", "reduced"] as const).map((c) => (
-              <label key={c} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border bg-card px-4 has-[:checked]:border-primary has-[:checked]:bg-primary-soft">
-                <input type="radio" name="category" value={c} checked={category === c} onChange={() => setCategory(c)} className="size-4 accent-[var(--primary)]" />
+              <label key={c} className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md border bg-card px-4 has-[:checked]:border-accent has-[:checked]:bg-primary-soft">
+                <input type="radio" name="category" value={c} checked={category === c} onChange={() => setCategory(c)} className="size-4 accent-[var(--accent)]" />
                 <span className="text-sm font-medium">{t(c === "adult" ? "ticket.adult" : "ticket.reduced")}</span>
               </label>
             ))}

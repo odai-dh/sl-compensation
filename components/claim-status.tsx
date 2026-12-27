@@ -43,7 +43,7 @@ export function ClaimTimeline({ claim }: { claim: ClaimView }) {
               <span
                 className={cn(
                   "flex size-7 items-center justify-center rounded-full border-2",
-                  reached && !isRejected && "border-primary bg-primary text-primary-foreground",
+                  reached && !isRejected && "border-accent bg-primary text-primary-foreground",
                   reached && isRejected && "border-danger bg-danger text-white dark:text-black",
                   !reached && "border-input bg-card",
                 )}

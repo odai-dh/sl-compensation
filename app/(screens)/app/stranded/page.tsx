@@ -98,7 +98,7 @@ export default function StrandedScreen() {
           ) : !disruptions.data ? (
             <ListSkeleton rows={2} />
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="-mx-4 divide-y border-y">
               {disruptions.data.map((d) => (
                 <DisruptionCard
                   key={d.id}
@@ -112,11 +112,18 @@ export default function StrandedScreen() {
                 aria-pressed={draft.disruptionId === null}
                 onClick={() => setDraft({ disruptionId: null })}
                 className={cn(
-                  "rounded-lg border border-dashed p-3 text-left text-sm font-medium",
-                  draft.disruptionId === null && "border-primary bg-primary-soft",
+                  "flex w-full items-center justify-between px-4 py-4 text-left text-[0.9375rem] font-semibold hover:bg-muted",
+                  draft.disruptionId === null && "bg-primary-soft",
                 )}
               >
                 {t("stranded.otherLine")}
+                <span
+                  aria-hidden
+                  className={cn(
+                    "size-5 shrink-0 rounded-full border-2",
+                    draft.disruptionId === null ? "border-[6px] border-accent" : "border-input",
+                  )}
+                />
               </button>
             </div>
           )}
@@ -148,8 +155,8 @@ export default function StrandedScreen() {
             <p className="text-sm text-muted-foreground">{t("stranded.destinationHint")}</p>
           </div>
           {destination && !searching ? (
-            <div className="flex items-center gap-3 rounded-lg border border-primary bg-primary-soft p-3">
-              <MapPin className="size-5 text-primary" aria-hidden />
+            <div className="flex items-center gap-3 rounded-lg bg-primary-soft p-4">
+              <MapPin className="size-5 text-accent" aria-hidden />
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">{destination.name}</p>
                 <p className="truncate text-xs text-muted-foreground">{destination.address}</p>
@@ -228,7 +235,7 @@ export default function StrandedScreen() {
 
         <section className="flex items-center justify-between gap-3 rounded-lg border bg-card p-4">
           <div className="flex items-start gap-3">
-            <Ticket className="mt-0.5 size-5 text-primary" aria-hidden />
+            <Ticket className="mt-0.5 size-5 text-accent" aria-hidden />
             <div>
               <p id="ticket-valid" className="text-sm font-medium">
                 {t("stranded.ticketValid")}

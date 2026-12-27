@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, LoaderCircle } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { OnboardingProgress } from "@/components/onboarding-progress";
@@ -70,8 +70,7 @@ export default function CardScreen() {
       {!returnTo && <OnboardingProgress step={3} />}
       <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
         <div className="flex flex-col gap-3">
-          <CreditCard className="size-10 text-primary" aria-hidden />
-          <h2 className="text-2xl font-bold tracking-tight">{t("card.title")}</h2>
+          <h2 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("card.title")}</h2>
           <p className="text-muted-foreground">{t("card.subtitle")}</p>
         </div>
         <div className="flex flex-col gap-2">

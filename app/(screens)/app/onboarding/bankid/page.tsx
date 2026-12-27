@@ -1,6 +1,5 @@
 "use client";
 
-import { ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback } from "react";
 import { BankIdPanel } from "@/components/bankid-panel";
@@ -30,8 +29,7 @@ export default function BankIdScreen() {
     <Screen back="/app/welcome">
       <OnboardingProgress step={1} />
       <div className="mb-8 flex flex-col gap-3">
-        <ShieldCheck className="size-10 text-primary" aria-hidden />
-        <h2 className="text-2xl font-bold tracking-tight">{t("bankid.title")}</h2>
+        <h2 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("bankid.title")}</h2>
         <p className="text-muted-foreground">{t("bankid.subtitle")}</p>
       </div>
       <BankIdPanel

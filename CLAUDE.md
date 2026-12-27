@@ -138,6 +138,10 @@ A cinematic, scroll-driven 3D website for travellers, wrapped around the real ap
   disruption.
 - Style: stylised low-poly, not photoreal. Everything procedural from primitives and custom geometry; no
   downloaded models, textures or fonts with unclear licences.
+- The app (`/app`) uses the same look: tokens in `app/globals.css`, dark by default (light and system stay in
+  Profile). `--primary` is the amber fill, `--accent` the amber for text and lines (darker in light mode), `--signal`
+  the red for delay figures only. `components/night-scene.tsx` draws the city in the app; its phase follows the data.
+  The taxi receipt is a paper slip in both themes.
 - Typography: Unbounded (display) and Inter (text), both Google Fonts under SIL OFL, self-hosted from the
   Fontsource npm packages with `next/font/local` so builds and demos need no network.
 - Never use SL's logo, name styling or brand colours. SL is mentioned in text only; the footer says it is a

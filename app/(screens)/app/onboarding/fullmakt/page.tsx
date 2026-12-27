@@ -1,6 +1,5 @@
 "use client";
 
-import { FileSignature } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { BankIdPanel } from "@/components/bankid-panel";
@@ -43,8 +42,7 @@ export default function FullmaktScreen() {
     >
       <OnboardingProgress step={2} />
       <div className="mb-4 flex flex-col gap-3">
-        <FileSignature className="size-10 text-primary" aria-hidden />
-        <h2 className="text-2xl font-bold tracking-tight">{t("fullmakt.title")}</h2>
+        <h2 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("fullmakt.title")}</h2>
         <p className="text-muted-foreground">{t("fullmakt.subtitle")}</p>
       </div>
       {!user ? (

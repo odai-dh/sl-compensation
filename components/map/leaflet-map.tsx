@@ -44,8 +44,8 @@ export default function LeafletMap({ origin, destination, car, fitTo = [], class
   const points = [origin, destination, car, ...fitTo].filter((p): p is LatLng => !!p);
   // SVG attributes can't use CSS variables, so resolve the theme colours once.
   const css = getComputedStyle(document.documentElement);
-  const primary = css.getPropertyValue("--primary").trim() || "#0a6b63";
-  const ink = css.getPropertyValue("--foreground").trim() || "#0f172a";
+  const primary = css.getPropertyValue("--accent").trim() || "#ffb020";
+  const ink = css.getPropertyValue("--foreground").trim() || "#e9eef7";
   const center = points[0] ?? { lat: 59.3293, lng: 18.0686 };
   return (
     <MapContainer

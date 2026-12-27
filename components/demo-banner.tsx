@@ -7,7 +7,7 @@ import { useT } from "@/lib/i18n";
 export function DemoBanner() {
   const t = useT();
   return (
-    <div className="flex items-center justify-between gap-2 bg-foreground px-4 py-1.5 text-xs font-medium text-background">
+    <div className="flex items-center justify-between gap-2 bg-[#03050b] px-4 py-1.5 text-xs font-medium text-[#9aa7bd]">
       <span className="flex items-center gap-1.5">
         <FlaskConical className="size-3.5" aria-hidden />
         {t("demo.banner")}

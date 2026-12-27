@@ -48,7 +48,7 @@ export const useApp = create<AppState>()(
   persist(
     (set) => ({
       lang: "en",
-      theme: "system",
+      theme: "dark",
       userId: null,
       locationId: "t-centralen",
       draft: emptyDraft,
@@ -67,6 +67,12 @@ export const useApp = create<AppState>()(
     }),
     {
       name: "vidare",
+      // v1: the app is dark by default, like the website. "system" was the old default, not a choice, so move it over.
+      version: 1,
+      migrate: (saved, version) => {
+        const s = saved as AppState;
+        return version < 1 && s.theme === "system" ? { ...s, theme: "dark" as const } : s;
+      },
       storage: createJSONStorage(() => localStorage),
       partialize: ({ lang, theme, userId, locationId, draft, eligibility }) => ({
         lang,

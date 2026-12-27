@@ -22,7 +22,7 @@ export default function ClaimsScreen() {
     <>
       <div className="flex flex-1 flex-col gap-4 px-4 pb-6 pt-4">
         <header className="flex items-center justify-between">
-          <h1 className="text-2xl font-bold tracking-tight">{t("claims.title")}</h1>
+          <h1 className="font-display text-xl font-extrabold leading-tight tracking-tight">{t("claims.title")}</h1>
           <LangToggle />
         </header>
         {claims.loading && !claims.data ? (
@@ -32,10 +32,10 @@ export default function ClaimsScreen() {
         ) : !claims.data?.length ? (
           <EmptyState icon={FileText}>{t("claims.empty")}</EmptyState>
         ) : (
-          <ul className="flex flex-col gap-3">
+          <ul className="-mx-4 divide-y border-y">
             {claims.data.map((c) => (
               <li key={c.id}>
-                <Link href={`/app/claims/${c.id}`} className="flex items-center gap-3 rounded-lg border bg-card p-4 transition-colors hover:bg-muted">
+                <Link href={`/app/claims/${c.id}`} className="flex items-center gap-3 px-4 py-4 transition-colors hover:bg-muted">
                   <div className="min-w-0 flex-1">
                     <p className="font-semibold leading-snug">
                       {c.payload.tripDetails.from} → {c.payload.tripDetails.to}
@@ -45,7 +45,7 @@ export default function ClaimsScreen() {
                     </p>
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <span className="font-semibold tabular-nums">{f.kr(c.claimedSEK)}</span>
+                    <span className="font-display text-lg font-extrabold leading-tight">{f.kr(c.claimedSEK)}</span>
                     <ClaimStatusBadge status={c.status} />
                   </div>
                   <ChevronRight className="size-5 text-muted-foreground" aria-hidden />

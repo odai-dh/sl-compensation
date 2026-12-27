@@ -38,7 +38,7 @@ export function FullmaktDocument({
         ))}
       </div>
       {signed && user && (
-        <div className="mt-4 rounded-md border-2 border-dashed border-primary/40 bg-primary-soft p-3 text-primary-soft-foreground">
+        <div className="mt-4 rounded-md border-2 border-dashed border-accent/40 bg-primary-soft p-3 text-primary-soft-foreground">
           <p className="flex items-center gap-1.5 font-semibold">
             <BadgeCheck className="size-5" aria-hidden />
             {signed.revokedAt ? t("fullmakt.revoked", { date: f.dateTime(signed.revokedAt) }) : t("fullmakt.signedAt", { date: f.dateTime(signed.signedAt) })}

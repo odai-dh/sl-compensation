@@ -1,20 +1,22 @@
 "use client";
 
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
-import { Banknote, CarTaxiFront, FileSignature, LoaderCircle, Sparkles, TrainFront } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LangToggle } from "@/components/lang-toggle";
+import { NightScene, type ScenePhase } from "@/components/night-scene";
 import { Button } from "@/components/ui/button";
 import { api } from "@/lib/client/api";
+import { useEmbedded } from "@/lib/client/embed";
 import { useApp } from "@/lib/client/store";
 import { useT, type DictKey } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
-const SLIDES: { icon: typeof TrainFront; accent: typeof TrainFront; title: DictKey; body: DictKey }[] = [
-  { icon: TrainFront, accent: CarTaxiFront, title: "welcome.1.title", body: "welcome.1.body" },
-  { icon: Banknote, accent: CarTaxiFront, title: "welcome.2.title", body: "welcome.2.body" },
-  { icon: FileSignature, accent: Sparkles, title: "welcome.3.title", body: "welcome.3.body" },
+const SLIDES: { scene: ScenePhase; title: DictKey; body: DictKey }[] = [
+  { scene: "stopped", title: "welcome.1.title", body: "welcome.1.body" },
+  { scene: "taxi", title: "welcome.2.title", body: "welcome.2.body" },
+  { scene: "home", title: "welcome.3.title", body: "welcome.3.body" },
 ];
 
 /**
@@ -30,6 +32,7 @@ const slideVariants = {
 export default function WelcomeScreen() {
   const t = useT();
   const router = useRouter();
+  const embedded = useEmbedded();
   const setUserId = useApp((s) => s.setUserId);
   const resetFlow = useApp((s) => s.resetFlow);
   const [[index, direction], setIndex] = useState<[number, number]>([0, 0]);
@@ -65,16 +68,20 @@ export default function WelcomeScreen() {
   const last = index === SLIDES.length - 1;
 
   return (
-    <div className="flex flex-1 flex-col px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-4">
-      <div className="flex items-center justify-between">
-        <span className="text-xl font-bold tracking-tight text-primary">{t("app.name")}</span>
-        <LangToggle />
+    <div className={cn("flex flex-1 flex-col pb-[max(1.5rem,env(safe-area-inset-bottom))]", embedded && "-mt-9")}>
+      {/* One scene for all three slides: the train stops, the taxi pulls up, you're home. */}
+      <div className="relative">
+        <NightScene phase={SLIDES[index].scene} className="h-[clamp(200px,38dvh,340px)]" />
+        <div className={cn("absolute inset-x-0 top-0 flex items-center justify-between px-6 pt-4", embedded && "pt-12")}>
+          <span className="font-display text-xl font-extrabold tracking-tight text-[#ffb020]">{t("app.name")}</span>
+          <LangToggle />
+        </div>
       </div>
 
       <section
         aria-roledescription="carousel"
         aria-label={t("app.tagline")}
-        className="relative flex flex-1 items-center overflow-hidden"
+        className="relative flex flex-1 items-start overflow-hidden px-6 pt-7"
       >
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div
@@ -92,23 +99,15 @@ export default function WelcomeScreen() {
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.6}
             onDragEnd={onDragEnd}
-            className="flex w-full cursor-grab flex-col gap-6 active:cursor-grabbing"
+            className="flex w-full cursor-grab flex-col gap-3 active:cursor-grabbing"
           >
-            <div className="relative mx-auto flex size-40 items-center justify-center rounded-[2.5rem] bg-primary-soft">
-              <slide.icon className="size-20 text-primary" strokeWidth={1.5} aria-hidden />
-              <div className="absolute -bottom-3 -right-3 flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg">
-                <slide.accent className="size-7" aria-hidden />
-              </div>
-            </div>
-            <div className="flex flex-col gap-3">
-              <h1 className="text-3xl font-bold leading-tight tracking-tight">{t(slide.title)}</h1>
-              <p className="text-lg text-muted-foreground">{t(slide.body)}</p>
-            </div>
+            <h1 className="font-display text-2xl font-extrabold leading-tight tracking-tight">{t(slide.title)}</h1>
+            <p className="text-base leading-relaxed text-muted-foreground">{t(slide.body)}</p>
           </motion.div>
         </AnimatePresence>
       </section>
 
-      <div className="mb-6 flex justify-center gap-2">
+      <div className="my-4 flex gap-1 px-5">
         {SLIDES.map((_, i) => (
           <button
             key={i}
@@ -123,7 +122,7 @@ export default function WelcomeScreen() {
         ))}
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 px-6">
         {last ? (
           <Button size="lg" onClick={() => router.push("/app/onboarding/bankid")}>
             {t("welcome.getStarted")}
@@ -134,7 +133,7 @@ export default function WelcomeScreen() {
           </Button>
         )}
         <Button variant="outline" size="lg" onClick={startDemo} disabled={starting}>
-          {starting ? <LoaderCircle className="animate-spin" aria-hidden /> : <Sparkles aria-hidden />}
+          {starting && <LoaderCircle className="animate-spin" aria-hidden />}
           {t("demo.start")}
         </Button>
         <p className={cn("text-center text-xs", error ? "text-danger" : "text-muted-foreground")} role={error ? "alert" : undefined}>

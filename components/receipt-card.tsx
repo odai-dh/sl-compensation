@@ -21,22 +21,23 @@ export function ReceiptCard({ receipt, split }: { receipt: Receipt; split?: Ride
     [t("receipt.to"), receipt.toAddress],
     [t("receipt.distance"), t("common.km", { n: receipt.distanceKm })],
   ];
+  // A printed slip: paper in both themes, torn at the ends (see .receipt-paper in globals.css).
   return (
-    <div className="rounded-lg border bg-card text-sm">
-      <dl className="flex flex-col gap-2 p-4">
+    <div className="receipt-paper text-sm">
+      <dl className="flex flex-col gap-2 px-5 pb-4 pt-6">
         {rows.map(([k, v]) => (
           <div key={k} className="flex justify-between gap-4">
-            <dt className="shrink-0 text-muted-foreground">{k}</dt>
+            <dt className="shrink-0 text-[#4a566b]">{k}</dt>
             <dd className="text-right font-medium">{v}</dd>
           </div>
         ))}
       </dl>
-      <dl className="flex flex-col gap-2 border-t border-dashed p-4">
+      <dl className="flex flex-col gap-2 border-t border-dashed border-[#8d97a8] px-5 pb-6 pt-4">
         <div className="flex justify-between">
           <dt>{t("receipt.fare")}</dt>
           <dd className="font-semibold tabular-nums">{f.kr(receipt.fareSEK)}</dd>
         </div>
-        <div className="flex justify-between text-muted-foreground">
+        <div className="flex justify-between text-[#4a566b]">
           <dt>{t("receipt.vat")}</dt>
           <dd className="tabular-nums">{receipt.vatSEK.toFixed(2).replace(".", ",")} kr</dd>
         </div>
@@ -54,9 +55,9 @@ export function ReceiptCard({ receipt, split }: { receipt: Receipt; split?: Ride
               <dt>{t("receipt.fee")}</dt>
               <dd className="tabular-nums">{f.kr(split.vidareFeeSEK)}</dd>
             </div>
-            <div className="flex justify-between text-base font-bold">
+            <div className="flex justify-between items-baseline pt-2 text-base font-bold">
               <dt>{t("receipt.youPaid")}</dt>
-              <dd className="tabular-nums">{f.kr(split.userPaysSEK)}</dd>
+              <dd className="font-display text-2xl font-extrabold">{f.kr(split.userPaysSEK)}</dd>
             </div>
           </>
         )}
