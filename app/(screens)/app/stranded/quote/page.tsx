@@ -1,12 +1,13 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { CarTaxiFront, CircleAlert, Clock, CreditCard, LoaderCircle, Navigation, Route } from "lucide-react";
+import { CarTaxiFront, CircleAlert, CreditCard, LoaderCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { MapView } from "@/components/map/map-view";
 import { useRequireUser } from "@/components/require-user";
+import { RouteLine } from "@/components/route-line";
 import { Screen } from "@/components/screen";
 import { ErrorState, useErrorMessage } from "@/components/state-views";
 import { Alert } from "@/components/ui/alert";
@@ -100,7 +101,7 @@ export default function QuoteScreen() {
           <div className="flex size-20 items-center justify-center rounded-full bg-warning-soft text-warning">
             <CarTaxiFront className="size-10" aria-hidden />
           </div>
-          <h2 className="text-xl font-bold">{t("quote.noTaxis")}</h2>
+          <h2 className="font-display text-lg font-extrabold leading-tight tracking-tight">{t("quote.noTaxis")}</h2>
           <p className="text-muted-foreground">{t("quote.noTaxisBody")}</p>
           <Button
             className="w-full"
@@ -129,11 +130,7 @@ export default function QuoteScreen() {
     >
       <div className="flex flex-col gap-4">
         <MapView className="h-52" origin={trip?.origin.position} destination={trip?.destination.position} />
-        <p className="flex items-center gap-2 text-sm font-medium">
-          <span className="truncate">{trip?.origin.name}</span>
-          <span aria-hidden>→</span>
-          <span className="truncate">{trip?.destination.name}</span>
-        </p>
+        <RouteLine from={trip?.origin.name} to={trip?.destination.name} />
 
         {quoteError ? (
           <ErrorState error={quoteError} onRetry={fetchQuote} />
@@ -148,43 +145,37 @@ export default function QuoteScreen() {
         ) : (
           <AnimatePresence>
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex flex-col gap-4">
-              <div className="grid grid-cols-2 gap-3">
-                <div className="rounded-lg bg-primary-soft p-4 text-primary-soft-foreground">
-                  <p className="text-xs font-medium">{t("quote.vidarePays")}</p>
-                  <p className="text-3xl font-bold tabular-nums">{f.kr(split.vidarePaysSEK)}</p>
+              <div className="flex items-end justify-between gap-4 border-t pt-4">
+                <div>
+                  <p className="text-sm font-medium text-muted-foreground">{t("quote.youPay")}</p>
+                  <p className={cn("font-display text-5xl font-extrabold leading-none tracking-tight", split.userPaysSEK > 0 ? "text-foreground" : "text-foreground dark:text-accent")}>
+                    {f.kr(split.userPaysSEK)}
+                  </p>
                 </div>
-                <div className={cn("rounded-lg p-4", split.userPaysSEK > 0 ? "bg-warning-soft text-warning" : "bg-muted")}>
-                  <p className="text-xs font-medium">{t("quote.youPay")}</p>
-                  <p className="text-3xl font-bold tabular-nums">{f.kr(split.userPaysSEK)}</p>
+                <div className="text-right">
+                  <p className="text-sm font-medium text-muted-foreground">{t("quote.vidarePays")}</p>
+                  <p className="font-display text-xl font-extrabold leading-tight tracking-tight">{f.kr(split.vidarePaysSEK)}</p>
                 </div>
               </div>
 
-              <dl className="grid grid-cols-3 gap-2 rounded-lg border bg-card p-3 text-center">
-                <div>
-                  <dt className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
-                    <Clock className="size-3.5" aria-hidden /> {t("quote.pickup")}
-                  </dt>
-                  <dd className="font-semibold">{t("common.min", { n: quote.quote.pickupEtaMin })}</dd>
-                </div>
-                <div>
-                  <dt className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
-                    <Navigation className="size-3.5" aria-hidden /> {t("quote.duration")}
-                  </dt>
-                  <dd className="font-semibold">{t("common.min", { n: quote.quote.tripDurationMin })}</dd>
-                </div>
-                <div>
-                  <dt className="flex items-center justify-center gap-1 text-xs text-muted-foreground">
-                    <Route className="size-3.5" aria-hidden /> {t("quote.distance")}
-                  </dt>
-                  <dd className="font-semibold">{t("common.km", { n: quote.quote.distanceKm })}</dd>
-                </div>
+              <dl className="grid grid-cols-3 border-y py-3">
+                {[
+                  [t("quote.pickup"), t("common.min", { n: quote.quote.pickupEtaMin })],
+                  [t("quote.duration"), t("common.min", { n: quote.quote.tripDurationMin })],
+                  [t("quote.distance"), t("common.km", { n: quote.quote.distanceKm })],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-xs text-muted-foreground">{label}</dt>
+                    <dd className="text-lg font-semibold">{value}</dd>
+                  </div>
+                ))}
               </dl>
 
               <div className="flex items-center justify-between text-sm">
                 <span className="text-muted-foreground">
                   {t("quote.fixedPrice")} · {quote.quote.provider}
                 </span>
-                <span className="font-semibold tabular-nums">{f.kr(split.fareSEK)}</span>
+                <span className="font-semibold">{f.kr(split.fareSEK)}</span>
               </div>
 
               {needsAccept && (
@@ -198,7 +189,7 @@ export default function QuoteScreen() {
                       type="checkbox"
                       checked={acceptExcess}
                       onChange={(e) => setAcceptExcess(e.target.checked)}
-                      className="size-5 accent-[var(--primary)]"
+                      className="size-5 accent-[var(--accent)]"
                     />
                     {t("quote.acceptExcess", { amount: split.userPaysSEK })}
                   </label>

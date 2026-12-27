@@ -19,8 +19,8 @@ export function RideSteps({ status }: { status: RideStatus }) {
               <span
                 className={cn(
                   "flex size-6 items-center justify-center rounded-full border-2 text-xs transition-colors",
-                  done && "border-primary bg-primary text-primary-foreground",
-                  active && "border-primary bg-card",
+                  done && "border-accent bg-primary text-primary-foreground",
+                  active && "border-accent bg-card",
                   !done && !active && "border-input bg-card",
                 )}
               >

@@ -3,54 +3,63 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Design tokens. One accent colour (teal), semantic colours only for status.
- * All text/background pairs meet WCAG AA (4.5:1) in both themes.
+ * Design tokens, shared with the website's art direction: a blue-black night, one amber accent, signal red for
+ * delays. --primary is the amber fill; --accent is the same amber where it is text or a line, so it is darker in
+ * the light theme. All text/background pairs meet WCAG AA (4.5:1) in both themes.
  */
 :root {
-  --background: #f5f6f8;
-  --foreground: #0f172a;
+  --background: #edf0f5;
+  --foreground: #0b1222;
   --card: #ffffff;
-  --card-foreground: #0f172a;
-  --muted: #eef1f4;
-  --muted-foreground: #4f5d6d;
-  --border: #dde3e9;
-  --input: #cfd7df;
-  --primary: #0a6b63;
-  --primary-foreground: #ffffff;
-  --primary-soft: #e2f3f0;
-  --primary-soft-foreground: #07524c;
-  --success: #166534;
-  --success-soft: #e3f5e8;
-  --warning: #92400e;
-  --warning-soft: #fdf1dc;
-  --danger: #b42318;
-  --danger-soft: #fdeceb;
-  --ring: #0a6b63;
-  --radius: 1rem;
+  --card-foreground: #0b1222;
+  --muted: #e1e6ee;
+  --muted-foreground: #4a566b;
+  --border: #d0d7e2;
+  --input: #aab5c5;
+  --primary: #ffb020;
+  --primary-foreground: #1a1203;
+  --primary-soft: #ffe9c2;
+  --primary-soft-foreground: #5c3a00;
+  --accent: #855000;
+  --success: #14603a;
+  --success-soft: #d9f2e3;
+  --warning: #8a3f0a;
+  --warning-soft: #fde6d3;
+  --danger: #b81d1d;
+  --danger-soft: #fde4e4;
+  --signal: #c41f1f;
+  --ring: #855000;
+  --radius: 1.25rem;
   color-scheme: light;
 }
 
 .dark {
-  --background: #0b0f14;
-  --foreground: #e7ecf1;
-  --card: #141a22;
-  --card-foreground: #e7ecf1;
-  --muted: #1c2531;
-  --muted-foreground: #9fadbd;
-  --border: #263241;
-  --input: #34414f;
-  --primary: #3ccfbd;
-  --primary-foreground: #04211d;
-  --primary-soft: #0e2f2b;
-  --primary-soft-foreground: #8ee8dc;
-  --success: #4ade80;
-  --success-soft: #0f2a1a;
-  --warning: #fbbf24;
-  --warning-soft: #2e2209;
-  --danger: #f87171;
-  --danger-soft: #331414;
-  --ring: #3ccfbd;
+  --background: #070b14;
+  --foreground: #e9eef7;
+  --card: #0e1422;
+  --card-foreground: #e9eef7;
+  --muted: #182034;
+  --muted-foreground: #9aa7bd;
+  --border: #222b3f;
+  --input: #3a4560;
+  --primary: #ffb020;
+  --primary-foreground: #1a1203;
+  --primary-soft: #2a2113;
+  --primary-soft-foreground: #ffd08a;
+  --accent: #ffb020;
+  --success: #38e08a;
+  --success-soft: #0d2a20;
+  --warning: #ff9a62;
+  --warning-soft: #2f1c14;
+  --danger: #ff7a7a;
+  --danger-soft: #32141b;
+  --signal: #ff4d4d;
+  --ring: #ffb020;
   color-scheme: dark;
+}
+
+@utility font-display {
+  font-family: var(--font-display), var(--font-text), sans-serif;
 }
 
 @theme inline {
@@ -66,6 +75,8 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
   --color-primary-soft-foreground: var(--primary-soft-foreground);
+  --color-accent: var(--accent);
+  --color-signal: var(--signal);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
@@ -76,8 +87,7 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 4px);
   --radius-sm: calc(var(--radius) - 8px);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    sans-serif;
+  --font-sans: var(--font-text), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
@@ -101,11 +111,21 @@
   }
 }
 
+/* The taxi receipt: a paper slip with a torn edge at the top and bottom. */
+.receipt-paper {
+  --tooth: 10px;
+  color: #0b1222;
+  background: #ffffff;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / var(--tooth) 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / var(--tooth) 51% repeat-x;
+}
+
 /* Leaflet in dark mode: dim the OSM tiles instead of loading a second tile set. */
 .dark .leaflet-tile-pane {
   filter: brightness(0.7) invert(1) contrast(0.9) hue-rotate(200deg) saturate(0.4);
 }
-.leaflet-container {
+.leaflet-container.leaflet-container {
   font-family: var(--font-sans);
   background: var(--muted);
 }

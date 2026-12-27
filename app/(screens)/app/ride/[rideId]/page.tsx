@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { BadgeCheck, CarTaxiFront, FastForward, Star } from "lucide-react";
+import { FastForward, Star } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { MapView } from "@/components/map/map-view";
 import { useRequireUser } from "@/components/require-user";
+import { RouteLine } from "@/components/route-line";
 import { RideSteps } from "@/components/ride-steps";
 import { Screen } from "@/components/screen";
 import { ErrorState } from "@/components/state-views";
@@ -95,7 +96,7 @@ export default function LiveRideScreen() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
-                  className="text-2xl font-bold tracking-tight"
+                  className="font-display text-xl font-extrabold leading-tight tracking-tight"
                   aria-live="polite"
                 >
                   {headline}
@@ -112,8 +113,8 @@ export default function LiveRideScreen() {
             </div>
 
             {r.status !== "searching" && (
-              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 rounded-lg border bg-card p-3">
-                <div className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-lg font-bold text-primary">
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-center gap-3 border-y py-4">
+                <div className="flex size-12 items-center justify-center rounded-full bg-primary-soft text-lg font-bold text-accent">
                   {r.driver.name
                     .split(" ")
                     .map((p) => p[0])
@@ -126,21 +127,19 @@ export default function LiveRideScreen() {
                     <Star className="size-3.5 fill-current text-warning" aria-hidden /> {r.driver.rating} · {r.driver.car}
                   </p>
                 </div>
-                <span className="rounded-md border-2 border-foreground px-2 py-1 font-mono text-sm font-bold">{r.driver.reg}</span>
+                <span className="rounded-[5px] border border-[#0b1222] bg-white px-2.5 py-1 text-base font-bold tracking-wide text-[#0b1222] outline outline-1 outline-white">{r.driver.reg}</span>
               </motion.div>
             )}
 
-            <p className="flex items-center gap-2 rounded-md bg-success-soft p-3 text-sm font-medium text-success">
-              <BadgeCheck className="size-5 shrink-0" aria-hidden />
+            <p className="rounded-md bg-primary-soft px-4 py-3 text-sm font-semibold text-primary-soft-foreground">
               {t("ride.paidBy")}
             </p>
 
-            <div className="rounded-lg border bg-card p-4">
+            <div className="flex flex-col gap-3 pt-2">
               <RideSteps status={r.status} />
-              <p className="flex items-center gap-2 text-xs text-muted-foreground">
-                <CarTaxiFront className="size-4" aria-hidden />
-                {r.trip.origin.name} → {r.trip.destination.name}
-              </p>
+              <div className="border-t pt-4">
+                <RouteLine from={r.trip.origin.name} to={r.trip.destination.name} />
+              </div>
             </div>
           </>
         )}

@@ -28,7 +28,7 @@ export function TabBar() {
             aria-current={active ? "page" : undefined}
             className={cn(
               "flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium",
-              active ? "text-primary" : "text-muted-foreground",
+              active ? "text-accent" : "text-muted-foreground",
             )}
           >
             <Icon className="size-6" aria-hidden />

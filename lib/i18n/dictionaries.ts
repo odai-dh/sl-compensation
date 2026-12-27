@@ -140,6 +140,7 @@ export const en = {
   "check.altPlanner": "Plan a new route in the SL app",
   "check.altCall": "Call SL customer service",
   "check.rules": "What SL's rules say",
+  "check.limit": "SL's limit: {min} min",
   "check.capInfo": "SL reimburses up to {cap} kr per occasion.",
   "check.refundTiers": "Ticket refunds: {tiers}.",
 
@@ -425,6 +426,7 @@ export const sv: Record<DictKey, string> = {
   "check.altPlanner": "Planera en ny resa i SL-appen",
   "check.altCall": "Ring SL:s kundtjänst",
   "check.rules": "Vad SL:s regler säger",
+  "check.limit": "SL:s gräns: {min} min",
   "check.capInfo": "SL ersätter upp till {cap} kr per tillfälle.",
   "check.refundTiers": "Biljettersättning: {tiers}.",
 

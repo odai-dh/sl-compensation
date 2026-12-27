@@ -86,7 +86,7 @@ export default function ClaimDetailScreen() {
           <div className="flex items-end justify-between">
             <div>
               <p className="text-sm text-muted-foreground">{t("claims.claimed")}</p>
-              <p className="text-3xl font-bold tabular-nums">{f.kr(c.claimedSEK)}</p>
+              <p className="font-display text-4xl font-extrabold leading-tight tracking-tight tabular-nums">{f.kr(c.claimedSEK)}</p>
             </div>
             <ClaimStatusBadge status={c.status} />
           </div>
@@ -105,7 +105,7 @@ export default function ClaimDetailScreen() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <CalendarClock className="size-4 text-primary" aria-hidden /> {t("claims.deadlines")}
+                <CalendarClock className="size-4 text-accent" aria-hidden /> {t("claims.deadlines")}
               </CardTitle>
             </CardHeader>
             <CardContent className="flex flex-col gap-2 text-sm">
@@ -136,7 +136,7 @@ export default function ClaimDetailScreen() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <FileCheck2 className="size-4 text-primary" aria-hidden /> {t("claims.dataSent")}
+                <FileCheck2 className="size-4 text-accent" aria-hidden /> {t("claims.dataSent")}
               </CardTitle>
               <p className="text-xs text-muted-foreground">{t("claims.onBehalf", { agent: c.payload.onBehalfOf.agent })}</p>
             </CardHeader>
