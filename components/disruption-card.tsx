@@ -11,6 +11,11 @@ export function isPlanned(announcedAt: string) {
   return Date.now() - new Date(announcedAt).getTime() >= PRE_ANNOUNCED_DAYS * 86_400_000;
 }
 
+/** The nearest disruption that came as a surprise, or else the nearest one (the API sorts by distance). */
+export function mostRelevant(list: DisruptionView[]): DisruptionView | null {
+  return list.find((d) => !isPlanned(d.announcedAt)) ?? list[0] ?? null;
+}
+
 export function DisruptionCard({ d, onSelect, selected }: { d: DisruptionView; onSelect?: () => void; selected?: boolean }) {
   const t = useT();
   const lang = useLang();

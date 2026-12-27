@@ -97,6 +97,7 @@ Put this exact object in /lib/core/sl-rules.ts and never hard-code these numbers
   inside `withSandbox()`. Route handlers get this for free by using `handle()`.
 - Every client `fetch` to `/api` must go through `lib/client/api.ts` (it adds the `x-vidare-sandbox` header).
 - API responses are private: keep `Cache-Control: no-store`.
+- Open the Netlify Blobs store per operation, never keep one: its access token expires while the instance stays warm.
 - After deploying, `/api/health` must report `"storage":"netlify-blobs"`.
 - Don't `pkill -f`/match processes by command text in shell helpers (it kills your own shell); use ports.
 

@@ -9,6 +9,8 @@ export type Theme = "light" | "dark" | "system";
 
 export type StrandedDraft = {
   disruptionId: string | null;
+  /** The traveller picked a line (or "not listed") themselves, so don't pick one for them. */
+  lineChosen: boolean;
   originPlaceId: string | null;
   destinationPlaceId: string | null;
   ticketValid: boolean;
@@ -42,7 +44,7 @@ type AppState = {
   signOut: () => void;
 };
 
-const emptyDraft: StrandedDraft = { disruptionId: null, originPlaceId: null, destinationPlaceId: null, ticketValid: true };
+const emptyDraft: StrandedDraft = { disruptionId: null, lineChosen: false, originPlaceId: null, destinationPlaceId: null, ticketValid: true };
 
 export const useApp = create<AppState>()(
   persist(

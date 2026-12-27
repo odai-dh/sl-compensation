@@ -46,15 +46,19 @@ type BlobStore = import("@netlify/blobs").Store;
 
 const STORE_NAME = "vidare-sandboxes";
 
-export function createBlobsBackend(store: BlobStore): StoreBackend {
+/**
+ * Takes a function, not a store: a Netlify Blobs store keeps the access token it was created with, and that token
+ * expires while the instance stays warm. Netlify hands every request a new one, so open the store per operation.
+ */
+export function createBlobsBackend(openStore: () => BlobStore): StoreBackend {
   return {
     name: "netlify-blobs",
     async read(key) {
-      const hit = await store.getWithMetadata(key, { type: "text", consistency: "strong" });
+      const hit = await openStore().getWithMetadata(key, { type: "text", consistency: "strong" });
       return hit?.etag ? { json: hit.data, version: hit.etag } : null;
     },
     async write(key, json, expected) {
-      const result = await store.set(key, json, expected === null ? { onlyIfNew: true } : { onlyIfMatch: expected });
+      const result = await openStore().set(key, json, expected === null ? { onlyIfNew: true } : { onlyIfMatch: expected });
       return result.modified && result.etag ? result.etag : null;
     },
   };
@@ -77,7 +81,7 @@ function createAutoBackend(): StoreBackend {
     if (blobs === undefined) {
       try {
         const { getStore } = await import("@netlify/blobs");
-        blobs = createBlobsBackend(getStore({ name: STORE_NAME, consistency: "strong" }));
+        blobs = createBlobsBackend(() => getStore({ name: STORE_NAME, consistency: "strong" }));
       } catch (e) {
         if (!isMissingBlobs(e)) throw e;
         blobs = null;
